@@ -132,7 +132,7 @@ import { buildApiRouter } from "./routes";
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
       root: clientRoot,
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, host: "0.0.0.0" },
       appType: "custom",
     });
     app.use(vite.middlewares);
@@ -157,8 +157,8 @@ import { buildApiRouter } from "./routes";
       res.sendFile(path.join(distDir, "index.html"));
     });
   }
-
-  app.listen(port, () => {
-    console.log(`Server listening on http://localhost:${port}`);
+  const host = process.env.HOST || "0.0.0.0";
+  app.listen(port, host, () => {
+    console.log(`Server listening on http://${host}:${port}`);
   });
 })();
